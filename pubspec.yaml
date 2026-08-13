@@ -1,0 +1,29 @@
+name: net_rider
+description: "Net Rider - Learn, Grow, Succeed"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  get: ^4.6.6
+  supabase_flutter: ^2.5.6
+  cupertino_icons: ^1.0.6
+  intl: ^0.19.0
+  file_picker: ^8.1.2
+  mobile_scanner: ^5.2.3
+  url_launcher: ^6.3.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/logo.png

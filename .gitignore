@@ -1,0 +1,45 @@
+Flutter
+.dart_tool/
+.packages
+.pub/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+.metadata
+
+Android
+android/.gradle/
+android/local.properties
+android/app/debug/
+android/app/profile/
+android/app/release/
+
+iOS
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/ephemeral/
+
+IDE
+.idea/
+.vscode/
+*.iml
+
+Generated files
+*.apk
+*.aab
+*.log
+coverage/
+
+Environment files
+.env
+.env.*
+
+Supabase config / credentials
+lib/config/supabase_config.dart
+
+Main Dart file
+lib/main.dart
+
+OS
+.DS_Store
+Thumbs.db

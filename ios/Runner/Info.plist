@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Reference Info.plist for the Net Rider iOS app.
+
+  This zip ships lib/ only (see README.md) -- there is no real ios/
+  project yet. After running `flutter create .` to generate one, merge the
+  entries below into the generated ios/Runner/Info.plist (keep the
+  generated CFBundleIdentifier/CFBundleName/CFBundleShortVersionString --
+  only the entries commented below are what fix the reported bugs).
+
+  Fixes:
+  1. Google sign-in "goes to a localhost error instead of back into the
+     app": CFBundleURLTypes below registers the app to handle
+     io.supabase.netrider://login-callback, the same scheme configured in
+     SupabaseConfig.authRedirectUrl and in Supabase Dashboard ->
+     Authentication -> URL Configuration.
+  2. QR scanner "doesn't open the camera": NSCameraUsageDescription is
+     required -- without it iOS kills the app instead of even showing a
+     permission prompt when mobile_scanner tries to access the camera.
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>Net Rider</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>net_rider</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(FLUTTER_BUILD_NAME)</string>
+	<key>CFBundleSignature</key>
+	<string>????</string>
+	<key>CFBundleVersion</key>
+	<string>$(FLUTTER_BUILD_NUMBER)</string>
+
+	<!-- Required so the Google sign-in redirect (io.supabase.netrider://
+	     login-callback) hands control back to this app instead of Safari
+	     showing an unreachable-page error. Must match
+	     SupabaseConfig.authRedirectUrl exactly. -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>io.supabase.netrider</string>
+			</array>
+		</dict>
+	</array>
+
+	<!-- Required for the certificate QR scanner (mobile_scanner). Without
+	     this exact key, iOS refuses camera access outright instead of
+	     prompting the user, which is what "doesn't open the camera" looks
+	     like on iOS. -->
+	<key>NSCameraUsageDescription</key>
+	<string>Net Rider uses the camera to scan certificate QR codes.</string>
+
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>UILaunchStoryboardName</key>
+	<string>LaunchScreen</string>
+	<key>UIMainStoryboardFile</key>
+	<string>Main</string>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>UIViewControllerBasedStatusBarAppearance</key>
+	<false/>
+	<key>CADisableMinimumFrameDurationOnPhone</key>
+	<true/>
+	<key>UIApplicationSupportsIndirectInputEvents</key>
+	<true/>
+</dict>
+</plist>
